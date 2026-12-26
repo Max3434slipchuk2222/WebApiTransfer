@@ -1,26 +1,29 @@
-﻿namespace Core.SMTP;
+namespace Core.SMTP;
 
 public static class EmailConfiguration
 {
 	/// <summary>
 	/// Хто відправляє листа
 	/// </summary>
-	public const string From = "super.novakvova@ukr.net";
+	public static string From => Environment.GetEnvironmentVariable("SMTP_FROM") ?? string.Empty;
+
 	/// <summary>
 	/// Адреса SMTP сервера
 	/// </summary>
-	public const string SmtpServer = "smtp.ukr.net";
+	public static string SmtpServer => Environment.GetEnvironmentVariable("SMTP_SERVER") ?? "smtp.ukr.net";
+
 	/// <summary>
 	/// Порт на якому працює сервер
 	/// </summary>
-	public const int Port = 2525;
+	public static int Port => int.TryParse(Environment.GetEnvironmentVariable("SMTP_PORT"), out var port) ? port : 2525;
+
 	/// <summary>
-	/// Імя користувача для авторизації
+	/// Ім'я користувача для авторизації
 	/// </summary>
-	public const string UserName = "super.novakvova@ukr.net";
+	public static string UserName => Environment.GetEnvironmentVariable("SMTP_USERNAME") ?? string.Empty;
+
 	/// <summary>
 	/// Пароль, який видав сервер
 	/// </summary>
-	public const string Password = "L9963OqUS42uvhva";
-
+	public static string Password => Environment.GetEnvironmentVariable("SMTP_PASSWORD") ?? string.Empty;
 }
